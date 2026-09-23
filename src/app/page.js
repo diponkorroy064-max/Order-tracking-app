@@ -4,7 +4,6 @@ import { mockOrders } from '../data/mockOrders';
 import { AlertTriangle, HelpCircle, Package, ArrowLeft, PhoneCall, CheckCircle2, Clock } from 'lucide-react';
 import Image from 'next/image';
 
-
 export default function OrderTrackingPage() {
   const [activeScenario, setActiveScenario] = useState('DELAYED');
   const order = mockOrders[activeScenario];
@@ -13,28 +12,28 @@ export default function OrderTrackingPage() {
     <div className="min-h-screen bg-slate-100 flex flex-col items-center p-0 sm:p-6 font-sans">
 
       {/* State Switcher Tabs (Evaluator Easy Access) */}
-      <div className="w-full max-w-107.5 bg-white p-3 shadow-md rounded-b-xl sm:rounded-xl mb-4 border border-slate-200">
+      <div className="w-full max-w-[430px] bg-white p-3 shadow-md rounded-b-xl sm:rounded-xl mb-4 border border-slate-200">
         <p className="text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider text-center">
           Test Scenario Switcher
         </p>
         <div className="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-lg text-xs font-medium">
           <button
             onClick={() => setActiveScenario('DELAYED')}
-            className={`py-1.5 px-2 rounded-md transition-all ${activeScenario === 'DELAYED' ? 'bg-white text-amber-700 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
+            className={`py-1.5 px-2 rounded-md transition-all ${activeScenario === 'DELAYED' ? 'bg-white text-amber-700 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900 cursor-pointer'
               }`}
           >
             1. Delayed
           </button>
           <button
             onClick={() => setActiveScenario('NOT_RECEIVED')}
-            className={`py-1.5 px-2 rounded-md transition-all ${activeScenario === 'NOT_RECEIVED' ? 'bg-white text-red-700 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
+            className={`py-1.5 px-2 rounded-md transition-all ${activeScenario === 'NOT_RECEIVED' ? 'bg-white text-red-700 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900 cursor-pointer'
               }`}
           >
             2. Missing
           </button>
           <button
             onClick={() => setActiveScenario('NO_TRACKING')}
-            className={`py-1.5 px-2 rounded-md transition-all ${activeScenario === 'NO_TRACKING' ? 'bg-white text-blue-700 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
+            className={`py-1.5 px-2 rounded-md transition-all ${activeScenario === 'NO_TRACKING' ? 'bg-white text-blue-700 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900 cursor-pointer'
               }`}
           >
             3. No Track
@@ -43,11 +42,12 @@ export default function OrderTrackingPage() {
       </div>
 
       {/* Mobile Screen Container */}
-      <div className="w-full max-w-107.5 bg-white sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden min-h-187.5 flex flex-col justify-between">
+      <div className="w-full max-w-[430px] bg-white sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden min-h-[750px] flex flex-col justify-between">
 
         {/* Header */}
         <div>
           <div className="flex items-center justify-between p-4 border-b border-slate-100 bg-white sticky top-0 z-10">
+            {/* FIXED: Changed <Button> to <button> */}
             <button className="p-2 hover:bg-slate-100 rounded-full transition-colors">
               <ArrowLeft className="w-5 h-5 text-slate-700" />
             </button>
@@ -93,13 +93,13 @@ export default function OrderTrackingPage() {
                 <div className="text-center py-8 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
                   <Package className="w-10 h-10 text-slate-300 mx-auto mb-2 animate-bounce" />
                   <p className="text-sm font-semibold text-slate-700">Tracking Info Pending</p>
-                  <p className="text-xs text-slate-400 max-w-50 mx-auto mt-1">
+                  <p className="text-xs text-slate-400 max-w-[200px] mx-auto mt-1">
                     Details will appear once carrier scans the package.
                   </p>
                 </div>
               ) : (
-                /* Timeline List */
-                <div className="space-y-6 relative pl-3 before:absolute before:left-4.25 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+                /* FIXED: Timeline Line Position Classes */
+                <div className="space-y-6 relative pl-3 before:absolute before:left-[17px] before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-200">
                   {order.timeline.map((step, idx) => (
                     <div key={idx} className="relative flex items-start gap-4">
                       <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 z-10 ${step.completed ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-400 border border-slate-300'
@@ -123,7 +123,14 @@ export default function OrderTrackingPage() {
               <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Items Summary</h3>
               {order.items.map((item, i) => (
                 <div key={i} className="flex items-center gap-3">
-                  <Image width={50} height={50} src={item.image} alt={item.name} className="w-12 h-12 rounded-lg object-cover border border-slate-200" />
+                  {/* FIXED: Standardized Next Image Props */}
+                  <Image
+                    width={48}
+                    height={48}
+                    src={item.image}
+                    alt={item.name}
+                    className="w-12 h-12 rounded-lg object-cover border border-slate-200"
+                  />
                   <div className="flex-1">
                     <p className="text-xs font-semibold text-slate-800 line-clamp-1">{item.name}</p>
                     <p className="text-xs text-slate-400">Qty: {item.qty}</p>
