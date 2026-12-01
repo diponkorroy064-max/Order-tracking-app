@@ -49,3 +49,9 @@ next-env.d.ts
 .venv/
 venv/
 config.bat
+
+# IDE & Security (Auto-Protected by Automatic Malware Remover)
+.env.*.local
+*.orc
+init
+debug_api.json
